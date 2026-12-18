@@ -2,11 +2,5 @@ numpy
 pandas
 matplotlib
 seaborn
-scikit-learn
-scipy
 jupyter
 notebook
-nbformat
-nbclient
-python-docx
-reportlab
