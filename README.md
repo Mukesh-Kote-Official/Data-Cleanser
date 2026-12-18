@@ -1,40 +1,40 @@
-# 🧹 Data Cleanser – Patient Health Records
+# 🧹 Data Cleanser – Patient Health Records Project
 
-**Data Preprocessing | Missing Value Imputation | Outlier Detection & Treatment | Feature Engineering | Data Visualization**
+**Data Preprocessing | Missing Value Imputation | Outlier Detection | Feature Engineering**
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
-![NumPy](https://img.shields.io/badge/NumPy-Scientific_Computing-013243)
-![Pandas](https://img.shields.io/badge/Pandas-Data_Cleaning-150458)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Plots-11557c)
-![Seaborn](https://img.shields.io/badge/Seaborn-Statistical_Plots-4c72b0)
+![Pandas](https://img.shields.io/badge/Pandas-Data_Cleaning-purple)
+![NumPy](https://img.shields.io/badge/NumPy-Scientific_Computing-blue)
 ![Project](https://img.shields.io/badge/Project-Completed-success)
 
 ## 🎯 Project Overview
 
-The **Data Cleanser Project** takes a messy patient health records dataset and turns it into a clean, analysis-ready table. It finds missing values, compares four different imputation strategies, detects extreme values with three statistical rules, treats them with Winsorization, and exports a final cleaned CSV.
+The **Data Cleanser – Patient Health Records Project** focuses on data cleaning, missing value imputation, outlier detection and treatment, and feature engineering.
 
-**Business Problem:** Raw health records contain gaps and extreme readings that break analysis and Machine Learning models. The data must be cleaned without throwing away useful patients.
+The main objective is to identify problems in a raw patient health dataset and prepare a clean dataset for a Machine Learning model that predicts disease risk.
 
-**Machine Learning Context:** The cleaned data is prepared for a future supervised **binary classification** task.
+**Business Problem:** Raw health records contain missing values and extreme readings that reduce data quality. The data must be cleaned without losing useful patient records.
 
-- `disease_risk = 1` → High Risk
-- `disease_risk = 0` → Low Risk
+**Machine Learning Problem:** Supervised Learning – Binary Classification.
+
+- `disease_risk = 1` → High Risk.
+- `disease_risk = 0` → Low Risk.
 
 > ⚠️ **Learning-purpose dataset only:** This project is not a medical diagnostic tool and must not be used for healthcare decisions.
 
 ## 🎯 Project Objectives
 
-- Inspect dataset shape, data types, duplicates and statistical summary.
-- Report missing-value count and percentage for every column.
-- Apply numerical (median) and categorical (mode) imputation.
-- Create missing indicators and apply random-sample imputation.
-- Implement **KNN imputation** manually using NumPy and Pandas.
-- Implement a simplified **MICE-style iterative imputation** with NumPy least squares.
-- Detect outliers using **Z-score**, **IQR** and **Percentile** methods.
-- Apply **Winsorization** to cap extreme values without deleting rows.
-- Compare dataset shapes before and after outlier treatment.
-- Engineer a `bmi_category` feature.
-- Export the final cleaned dataset and visualizations.
+- Load patient data using Pandas.
+- Check dataset shape, data types, duplicates and statistical summary.
+- Identify missing values with count and percentage.
+- Apply median and mode imputation.
+- Create missing indicators and apply random sample imputation.
+- Implement KNN imputation manually using NumPy and Pandas.
+- Implement MICE-style iterative imputation using NumPy.
+- Detect outliers using Z-score, IQR and Percentile methods.
+- Apply Winsorization to cap extreme values.
+- Create a new feature from BMI.
+- Export a clean dataset ready for Machine Learning.
 
 ## 📂 Project Structure
 
@@ -43,7 +43,6 @@ Data_Cleanser_Project/
 │
 ├── README.md
 ├── Data_Cleanser_PR.ipynb
-├── advanced_graphs.py
 │
 ├── Data/
 │   ├── patient_health_records.csv
@@ -54,38 +53,32 @@ Data_Cleanser_Project/
     ├── 02_boxplots_before_outliers.png
     ├── 03_winsorization_before_after.png
     ├── 04_disease_risk_distribution.png
-    ├── 05_correlation_heatmap.png
-    ├── 06_missing_pattern_heatmap.png
-    ├── 07_imputation_distribution_comparison.png
-    ├── 08_imputed_values_violin.png
-    ├── 09_outlier_methods_row_loss.png
-    ├── 10_outlier_method_agreement_scatter.png
-    ├── 11_outlier_thresholds_histograms.png
-    ├── 12_winsorization_ecdf.png
-    ├── 13_correlation_lower_triangle_and_change.png
-    ├── 14_final_pairplot_by_risk.png
-    ├── 15_disease_risk_by_group.png
-    └── 16_raw_vs_final_summary.png
+    └── 05_correlation_heatmap.png
 ```
 
 ## 📊 Dataset Information
 
-- **Rows:** 5,000
-- **Columns:** 9
-- **Duplicate Rows:** 0
-- **Target Column:** `disease_risk` (39.38% High Risk, 60.62% Low Risk)
+The project uses a patient health records dataset containing:
 
-| Column | Type | Description |
-|---|---|---|
-| `patient_id` | Text | Unique patient identifier (kept unchanged) |
-| `age` | Numeric | Patient age in years |
-| `gender` | Categorical | Gender category |
-| `region` | Categorical | Region of residence |
-| `bmi` | Numeric | Body Mass Index |
-| `blood_pressure` | Numeric | Blood pressure measurement (mmHg) |
-| `cholesterol` | Numeric | Cholesterol measurement (mg/dL) |
-| `glucose` | Numeric | Fasting glucose measurement (mg/dL) |
-| `disease_risk` | Target | 0 = Low Risk, 1 = High Risk |
+- **Original Records:** 5,000
+- **Original Columns:** 9
+- **Duplicate Records:** 0
+- **Records After Cleaning:** 5,000 (no patient removed)
+- **Columns With Missing Values:** 6
+
+### Important Dataset Features
+
+| Column | Description |
+|---|---|
+| patient_id | Unique patient identifier |
+| age | Patient age in years |
+| gender | Gender category |
+| region | Region of residence |
+| bmi | Body Mass Index |
+| blood_pressure | Blood pressure measurement (mmHg) |
+| cholesterol | Cholesterol measurement (mg/dL) |
+| glucose | Fasting glucose measurement (mg/dL) |
+| disease_risk | Target label (0 = Low Risk, 1 = High Risk) |
 
 ### Raw Numerical Summary
 
@@ -97,9 +90,32 @@ Data_Cleanser_Project/
 | cholesterol | 183.10 | 42.92 | 50.8 | 181.70 | 548.1 |
 | glucose | 94.52 | 38.59 | 32.2 | 90.05 | 446.8 |
 
+## 🧹 Data Cleaning and Preprocessing
+
+The following operations were performed:
+
+1. Loaded the CSV and checked shape, column names and data types.
+2. Confirmed there are 0 duplicate rows.
+3. Created a missing value report (count and percentage).
+4. Applied median imputation to `bmi`.
+5. Applied mode imputation to `region` and `gender`.
+6. Created missing indicator columns for all columns with gaps.
+7. Applied random sample imputation.
+8. Applied manual KNN imputation (k = 5).
+9. Applied MICE-style iterative imputation (5 rounds).
+10. Detected outliers using Z-score, IQR and Percentile methods.
+11. Applied Winsorization at the 1st and 99th percentiles.
+12. Created the new feature `bmi_category`.
+13. Exported the final cleaned dataset as CSV.
+
+**Final Cleaning Result:**
+- 5,000 patient records.
+- Zero missing values.
+- Zero duplicate rows.
+
 ## 🔍 Missing Value Analysis
 
-Six of the nine columns contain missing values. `patient_id`, `blood_pressure` and `disease_risk` are complete, and the target is never imputed.
+Six of the nine columns contain missing values. The columns `patient_id`, `blood_pressure` and `disease_risk` are complete, and the target is never imputed.
 
 | Column | Missing Count | Missing % |
 |---|---|---|
@@ -112,15 +128,43 @@ Six of the nine columns contain missing values. `patient_id`, `blood_pressure` a
 
 ![Missing values percentage](images/01_missing_values_percentage.png)
 
-## 🧩 Imputation Techniques
+## 🧩 Missing Value Imputation
 
-| # | Technique | How It Works | Used For |
-|---|---|---|---|
-| 1 | **Median Imputation** | Replace missing values with the column median (robust to extremes) | `bmi` |
-| 2 | **Mode Imputation** | Replace missing values with the most frequent category | `region`, `gender` |
-| 3 | **Missing Indicator + Random Sample** | Add a 0/1 `_was_missing` flag, then fill gaps by sampling observed values | All columns with gaps |
-| 4 | **Manual KNN** | Standardize, find the 5 nearest rows on shared columns, use their median | Numeric columns |
-| 5 | **MICE-style Iterative** | Start from medians, then repeatedly predict each column from the others with least squares (5 rounds) | Numeric columns |
+### 1. Simple Imputation
+
+- **Median Imputation:** `bmi` (median is less affected by extreme values).
+- **Mode Imputation:** `region` and `gender` (most frequent category).
+
+### 2. Missing Indicator + Random Sample Imputation
+
+- Created a 0/1 indicator column for every column with missing values.
+- `1` = value was missing, `0` = value was present.
+- Missing values were filled by randomly sampling observed values from the same column.
+
+Indicator columns created:
+
+- `age_was_missing`
+- `gender_was_missing`
+- `region_was_missing`
+- `bmi_was_missing`
+- `cholesterol_was_missing`
+- `glucose_was_missing`
+
+### 3. Manual KNN Imputation
+
+Implemented using only NumPy and Pandas:
+
+1. Standardize numeric columns.
+2. Find the 5 nearest patients using the columns available in both rows.
+3. Fill the missing value with the median of the neighbours.
+
+### 4. MICE-Style Iterative Imputation
+
+Implemented using NumPy least squares:
+
+1. Initialize missing numeric values with medians.
+2. Predict each column from the other numeric columns.
+3. Repeat for 5 iterations.
 
 ### Imputation Comparison – Missing Values Remaining
 
@@ -133,20 +177,20 @@ Six of the nine columns contain missing values. `patient_id`, `blood_pressure` a
 | cholesterol | 550 | 0 | 0 | 0 |
 | glucose | 400 | 0 | 0 | 0 |
 
-> **Why does Simple Imputation still show gaps?** The notebook questions only ask for `bmi` (median), `region` and `gender` (mode) in that step. `age`, `cholesterol` and `glucose` are handled by the other three strategies.
+> The Simple method only covers `bmi`, `region` and `gender`, which is why `age`, `cholesterol` and `glucose` still show gaps in that column.
 
-**Final choice:** MICE-style imputation is used for the final dataset because it uses relationships between numeric columns instead of a single constant.
+**Final choice:** MICE-style imputation is used for the final dataset because it uses the relationships between numeric columns.
 
 ## 🚨 Outlier Detection and Treatment
 
-Outliers are checked on `bmi`, `blood_pressure`, `cholesterol` and `glucose` (after median filling, so every method sees the same 5,000 rows).
+Outliers were checked on `bmi`, `blood_pressure`, `cholesterol` and `glucose`.
 
 | Method | Rule | Rows Flagged | % of Data |
 |---|---|---|---|
-| **Z-score** | Absolute Z-score greater than 3 | 265 | 5.30% |
-| **IQR** | Outside Q1 − 1.5×IQR or Q3 + 1.5×IQR | 473 | 9.46% |
-| **Percentile** | Below 1st or above 99th percentile | 389 | 7.78% |
-| **Winsorization** | Cap at 1st / 99th percentile | 0 removed | 0% |
+| Z-score | Absolute Z-score greater than 3 | 265 | 5.30% |
+| IQR | Outside Q1 − 1.5×IQR or Q3 + 1.5×IQR | 473 | 9.46% |
+| Percentile | Below 1st or above 99th percentile | 389 | 7.78% |
+| Winsorization | Cap at 1st / 99th percentile | 0 removed | 0% |
 
 ### IQR Fences
 
@@ -157,7 +201,11 @@ Outliers are checked on `bmi`, `blood_pressure`, `cholesterol` and `glucose` (af
 | cholesterol | 105.64 | 256.94 |
 | glucose | 49.95 | 131.15 |
 
+### Boxplots Before Outlier Treatment
+
 ![Boxplots before outlier treatment](images/02_boxplots_before_outliers.png)
+
+### Before vs After Winsorization
 
 ![Before vs after winsorization](images/03_winsorization_before_after.png)
 
@@ -171,18 +219,16 @@ Outliers are checked on `bmi`, `blood_pressure`, `cholesterol` and `glucose` (af
 | Percentile removal | 4,611 | 9 |
 | **Winsorization** | **5,000** | **9** |
 
-Winsorization is the only method that keeps every patient, which is why it is used for the final dataset.
+Winsorization is the only method that keeps all patient records.
 
 ## ✅ Final Clean Dataset
 
+The final dataset was prepared using:
+
 1. MICE-style imputation for numeric columns.
 2. Mode imputation for `gender` and `region`.
-3. Winsorization at the 1st and 99th percentile for `bmi`, `blood_pressure`, `cholesterol`, `glucose`.
+3. Winsorization at the 1st and 99th percentiles for `bmi`, `blood_pressure`, `cholesterol` and `glucose`.
 4. `patient_id` and `disease_risk` kept unchanged.
-
-**Final Result:**
-- 5,000 rows, 0 missing values, 0 duplicate rows.
-- New feature `bmi_category` added (10 columns in the exported CSV).
 
 ### Spread Before vs After Cleaning (Standard Deviation)
 
@@ -195,7 +241,7 @@ Winsorization is the only method that keeps every patient, which is why it is us
 
 ## 🛠️ Feature Engineering
 
-`bmi_category` is created with `pd.cut()` for demonstration only (not a medical assessment):
+Created a new feature `bmi_category` using `pd.cut()` (for demonstration only, not a medical assessment):
 
 | Category | BMI Range |
 |---|---|
@@ -204,112 +250,47 @@ Winsorization is the only method that keeps every patient, which is why it is us
 | 25-29.9 | 25 to 30 |
 | 30+ | 30 and above |
 
-## 📈 Core Visualizations (from the notebook)
+## 📈 Final Visualizations
 
-### Target Distribution
+### 1. Disease Risk Distribution
+
+Shows the number of Low Risk (0) and High Risk (1) patients.
 
 ![Disease risk distribution](images/04_disease_risk_distribution.png)
 
-### Correlation Heatmap
+### 2. Correlation Heatmap
+
+Shows the relationship between the numerical features of the final dataset.
 
 ![Correlation heatmap](images/05_correlation_heatmap.png)
 
-## 🚀 Advanced Visualizations
-
-These graphs are produced by `advanced_graphs.py`, which repeats the notebook pipeline and saves 11 extra images in the `images/` folder (see *How to Run*).
-
-### 1. Missing-Value Pattern and Missingness by Risk Class
-
-Left: a patient-by-column map of where values are missing. Right: whether missingness differs between High and Low risk patients (a quick check that data is not missing in a biased way).
-
-![Missing pattern](images/06_missing_pattern_heatmap.png)
-
-### 2. Distribution Check – Observed Data vs Imputation Methods
-
-KDE curves for every numeric column. A good imputation keeps the shape of the observed (black) curve instead of creating spikes at the centre.
-
-![Imputation distribution comparison](images/07_imputation_distribution_comparison.png)
-
-### 3. What Did Each Method Actually Fill In?
-
-Violin plots of the imputed values only, for Random Sample, Manual KNN and MICE-style, against the observed median.
-
-![Imputed values violin](images/08_imputed_values_violin.png)
-
-### 4. Outlier Methods – Rows Removed and Data Retained
-
-![Outlier methods row loss](images/09_outlier_methods_row_loss.png)
-
-### 5. Outlier Method Agreement (Cholesterol vs Glucose)
-
-Shows which patients are flagged by one method, two methods or all three, so you can see how strict each rule is.
-
-![Outlier agreement scatter](images/10_outlier_method_agreement_scatter.png)
-
-### 6. Where Each Rule Draws the Line
-
-Histograms with IQR fences, 1st / 99th percentile cut-offs and Mean ± 3 SD lines.
-
-![Outlier thresholds](images/11_outlier_thresholds_histograms.png)
-
-### 7. ECDF Before vs After Winsorization
-
-Only the tails move; the middle of the distribution stays identical.
-
-![Winsorization ECDF](images/12_winsorization_ecdf.png)
-
-### 8. Correlation Structure and Change After Cleaning
-
-Left: lower-triangle correlation of the final data. Right: final minus raw correlation, showing how cleaning changed relationships.
-
-![Correlation lower triangle and change](images/13_correlation_lower_triangle_and_change.png)
-
-### 9. Pair Plot by Disease Risk
-
-![Final pair plot](images/14_final_pairplot_by_risk.png)
-
-### 10. High-Risk Rate Across Patient Groups
-
-High-risk percentage by BMI category, gender, region and cholesterol decile (descriptive only).
-
-![Disease risk by group](images/15_disease_risk_by_group.png)
-
-### 11. Raw vs Final Summary
-
-Mean and standard deviation before and after cleaning.
-
-![Raw vs final summary](images/16_raw_vs_final_summary.png)
-
 ## 💡 Key Insights
 
-1. **Cholesterol** has the most missing data (11%), followed by BMI (9%) and glucose (8%).
-2. **Row-deleting methods are costly:** IQR removes 473 patients (9.46%), Percentile 389 and Z-score 265, while Winsorization keeps all 5,000.
-3. **Extreme readings were large:** raw maximums reached 548.1 for cholesterol, 446.8 for glucose and 74.5 for BMI.
-4. **Capping reduced spread:** cholesterol standard deviation dropped from 42.92 to 32.38 after cleaning.
-5. **The target is moderately imbalanced:** about 39.4% High Risk vs 60.6% Low Risk, which matters for future model evaluation.
-6. **Imputation choice matters:** MICE-style uses relationships between columns, KNN uses similar patients, and random sampling keeps the original distribution shape.
+1. Cholesterol has the most missing data (11%), followed by BMI (9%) and glucose (8%).
+2. IQR removes the most rows (473), followed by Percentile (389) and Z-score (265).
+3. Winsorization keeps all 5,000 patients while limiting extreme values.
+4. Raw maximum values were very high: cholesterol 548.1, glucose 446.8 and BMI 74.5.
+5. Cholesterol standard deviation dropped from 42.92 to 32.38 after cleaning.
+6. About 39.4% of patients are High Risk and 60.6% are Low Risk, so the target is moderately imbalanced.
 
-## ⚠️ Limitations and Observations
+## ⚠️ Limitations
 
-- The dataset is for learning and may be synthetic or contain intentionally unusual values.
-- Extreme values can be genuine; real data needs expert review before removal or capping.
-- KNN and MICE-style code are simplified educational versions, not a replacement for validated packages.
-- **Age after MICE:** least-squares predictions are not bounded, so the final `age` maximum becomes about 112 while the raw maximum is 85. `age` is also not winsorized. Clipping `age` to the observed range (18–85) is a recommended fix.
-- No Machine Learning model is trained or validated in this project.
+- The dataset is for learning and may be synthetic or contain unusual values.
+- KNN and MICE-style code are simplified educational versions.
+- After MICE imputation, the maximum `age` becomes about 112 (raw maximum is 85) because least-squares predictions are not bounded. Clipping `age` to 18–85 is recommended.
+- No Machine Learning model is trained in this project.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Programming |
-| NumPy | Numerical calculations, random sampling, least squares |
-| Pandas | Reading, cleaning and transforming data |
-| Matplotlib | Plotting charts |
-| Seaborn | Statistical visualizations |
-| Jupyter Notebook | Development environment |
-| GitHub | Project hosting |
-
-No Scikit-learn or SciPy is required.
+| Pandas | Data Manipulation |
+| NumPy | Numerical Operations, Random Sampling, Least Squares |
+| Matplotlib | Data Visualization |
+| Seaborn | Statistical Visualization |
+| Jupyter Notebook | Development Environment |
+| GitHub | Project Hosting |
 
 ## 🚀 How to Run This Project
 
@@ -331,41 +312,23 @@ cd Data_Cleanser_Project
 pip install numpy pandas matplotlib seaborn jupyter
 ```
 
-### Step 4: Run the Notebook
+### Step 4: Run Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open `Data_Cleanser_PR.ipynb` and run all cells from top to bottom.
+Open `Data_Cleanser_PR.ipynb` and run the cells sequentially.
 
-**Note:** Place the CSV inside the `Data` folder and update the notebook path before running on another computer:
-
-```python
-df = pd.read_csv("Data/patient_health_records.csv")
-```
-
-### Step 5: Generate the Advanced Graphs
-
-```bash
-python advanced_graphs.py
-```
-
-Or pass a custom CSV path:
-
-```bash
-python advanced_graphs.py Data/patient_health_records.csv
-```
-
-This creates images `06` to `16` inside the `images/` folder (takes around 10 seconds).
+**Note:** Place the original CSV inside the `Data` folder and update the notebook's CSV path to `Data/patient_health_records.csv` before running it on another computer.
 
 ## 🔮 Future Improvements
 
-- Clip imputed `age` values to the observed range after MICE.
-- Add a train/test comparison to measure imputation accuracy on artificially hidden values.
-- Compare Scikit-learn `KNNImputer` and `IterativeImputer` against the manual versions.
-- Add domain-based validity rules (for example, physiologically impossible BMI or glucose).
-- Train Logistic Regression, Random Forest and XGBoost on the cleaned data.
+- Clip imputed `age` values to the observed range.
+- Compare manual KNN and MICE with Scikit-learn imputers.
+- Add domain-based validity rules for health measurements.
+- Apply Machine Learning classification algorithms.
+- Compare Logistic Regression, Random Forest and XGBoost.
 - Evaluate models using Accuracy, Precision, Recall, F1-Score and ROC-AUC.
 
 ## 👨‍💻 Author
