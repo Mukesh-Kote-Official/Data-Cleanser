@@ -126,7 +126,7 @@ Six of the nine columns contain missing values. The columns `patient_id`, `blood
 | region | 250 | 5.0% |
 | gender | 200 | 4.0% |
 
-![Missing values percentage](images/01_missing_values_percentage.png)
+![Missing values percentage](images/1_Missing_Values_Percentage_by_Column.png)
 
 ## 🧩 Missing Value Imputation
 
@@ -203,11 +203,11 @@ Outliers were checked on `bmi`, `blood_pressure`, `cholesterol` and `glucose`.
 
 ### Boxplots Before Outlier Treatment
 
-![Boxplots before outlier treatment](images/02_boxplots_before_outliers.png)
+![Boxplots before outlier treatment](images/2_Boxplots_Before_Outlier_Treatment.png)
 
 ### Before vs After Winsorization
 
-![Before vs after winsorization](images/03_winsorization_before_after.png)
+![Before vs after winsorization](images/3_Before_vs_After_Winsorization_Boxplots.png)
 
 ### Dataset Shape Before vs After Treatment
 
@@ -256,13 +256,13 @@ Created a new feature `bmi_category` using `pd.cut()` (for demonstration only, n
 
 Shows the number of Low Risk (0) and High Risk (1) patients.
 
-![Disease risk distribution](images/04_disease_risk_distribution.png)
+![Disease risk distribution](images/4_Disease_Risk_Class_Distribution.png)
 
 ### 2. Correlation Heatmap
 
 Shows the relationship between the numerical features of the final dataset.
 
-![Correlation heatmap](images/05_correlation_heatmap.png)
+![Correlation heatmap](images/5_Correlation_Heatmap.png)
 
 ## 💡 Key Insights
 
@@ -339,7 +339,6 @@ Data Science | Artificial Intelligence & Machine Learning
 
 **Project:** Data Cleanser – Patient Health Records
 
-**Institute:** Red & White Skill Education
 
 ---
 
