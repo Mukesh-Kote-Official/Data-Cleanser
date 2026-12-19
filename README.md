@@ -42,11 +42,10 @@ Data_Cleanser_Project/
 │
 ├── README.md
 ├── Data_Cleanser_PR.ipynb
-├── patient_health_records_cleaned.csv
+├── patient_health_records.csv
 ├── Patient_Health_Report.html
-│
-├── Data/
-│   └── patient_health_records.csv
+├── Project_Report.docx
+├── Theory_Concepts.pdf
 │
 └── images/
     ├── 01_missing_values.png
@@ -54,6 +53,8 @@ Data_Cleanser_Project/
     ├── 03_disease_risk_count.png
     └── 04_correlation_heatmap.png
 ```
+
+`patient_health_records_cleaned.csv` is created in the same folder when the notebook is run.
 
 ## 📊 Dataset Information
 
@@ -279,7 +280,7 @@ jupyter notebook
 
 Open `Data_Cleanser_PR.ipynb` and run the cells sequentially.
 
-**Note:** Place the original CSV inside the `Data` folder and update the notebook's CSV path to `Data/patient_health_records.csv` before running it on another computer.
+**Note:** Keep the original CSV in the same folder as the notebook and update the notebook's CSV path to `patient_health_records.csv` before running it on another computer.
 
 **Note:** The charts are shown inside the notebook. The `images/` folder contains the same charts saved as PNG files.
 
