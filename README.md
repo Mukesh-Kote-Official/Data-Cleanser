@@ -300,7 +300,7 @@ Data Science | Artificial Intelligence & Machine Learning
 
 **Project:** Data Cleanser – Patient Health Records
 
-**Institute:** Red & White Skill Education
+
 
 ---
 
