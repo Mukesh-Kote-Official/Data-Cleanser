@@ -7,6 +7,13 @@
 ![NumPy](https://img.shields.io/badge/NumPy-Scientific_Computing-blue)
 ![Project](https://img.shields.io/badge/Project-Completed-success)
 
+## 🎥 Project Video
+
+[![Watch the project video](https://img.youtube.com/vi/66LxSCSoPVQ/hqdefault.jpg)](https://youtu.be/66LxSCSoPVQ)
+
+▶️ **[Watch the video on YouTube](https://youtu.be/66LxSCSoPVQ)**
+
+
 ## 🎯 Project Overview
 
 The **Data Cleanser – Patient Health Records Project** focuses on data cleaning, missing value imputation, outlier detection and treatment, and feature engineering.
